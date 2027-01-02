@@ -115,7 +115,7 @@ const wearBib = (b, S, c) => { wearSheet(b, S, c, (u, v) => [(u * 2 - 1) * (.60 
 const wearNeck = (b, S, q, c, top = .3875) => wearCord(b, Array.from({ length: 20 }, (_, i) => { const a = i / 20 * Math.PI * 2; return S.M(Math.cos(a) * q, S.ringY(a, q, top) + .0008, Math.sin(a) * q); }), .0044, c, true, 7);
 export async function createWorld(canvas, opt = {}) {
   /* when it is being built behind something else, it stops for breath so whatever is on screen keeps moving */
-  let brT = performance.now(); const br = async () => { while (opt.gentle?.() === 'hold') await new Promise((ok) => setTimeout(ok, 60)); if (opt.gentle?.() && performance.now() - brT > 12) { await new Promise((ok) => setTimeout(ok, 5)); brT = performance.now(); } };
+  let brT = performance.now(); const br = async () => { while (opt.gentle?.() === 'hold') await new Promise((ok) => setTimeout(ok, 60)); const q9 = opt.gentle?.(); if (performance.now() - brT > (q9 ? 12 : 30)) { await new Promise((ok) => setTimeout(ok, q9 ? 5 : 3)); brT = performance.now(); } };
   const v = opt.v ?? 0, fv = opt.base === 'both' ? 3 : v, bin = (u) => once(u, () => unzip(A + u + '.json')), js = (u) => once(u, async () => JSON.parse(await (await pull(A + u)).text()));
   const [P, hB, tB, hm, hb, tN, tM, tW, mat, lmL, lmS, bkT] = await Promise.all([js(`p${fv}.json`), bin(`h${fv}.bin`), bin(`t${fv}.bin`), js('house.json'), bin('house.bin'), tex(`${A}n${fv}.jpg`), tex(`${A}m${fv}.jpg`), tex(`${A}w${fv}.jpg`), img(A + 'mat.jpg'), tex(A + 'lm_lamp.jpg'), tex(A + 'lm_sky.jpg'), tex(A + 'back.jpg')]);
   const r = canvas.__r ||= new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: !!opt.keep });
